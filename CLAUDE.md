@@ -49,5 +49,27 @@ The `.claude/sound_notification.sh` script provides:
 
 This repository demonstrates the agent interaction pattern where agents can reference each other using `@agent-name` syntax, creating continuous workflows that can run indefinitely until manually stopped or a termination condition is met.
 
+## Development Workflow
+
+This is a React TypeScript application built with Rsbuild and uses pnpm for package management.
+
+### Common Commands
+- **Development server**: `pnpm dev` (runs at http://localhost:3000)
+- **Build production**: `pnpm build`
+- **Preview build**: `pnpm preview`
+- **Lint & format**: `pnpm check` (uses Biome for linting and formatting)
+- **Format only**: `pnpm format`
+
+### Architecture
+- **Build System**: Rsbuild with React plugin
+- **Linting/Formatting**: Biome (configured in `biome.json`)
+- **TypeScript**: Strict configuration with modern ESNext modules
+- **Package Manager**: pnpm (lockfile: `pnpm-lock.yaml`)
+
+### Key Configuration Files
+- `rsbuild.config.ts`: Build configuration with React plugin
+- `biome.json`: Linting, formatting, and code organization rules
+- `tsconfig.json`: TypeScript compiler options with strict checking
+
 ## Important Notes
 - IMPORTANT: Always execute Subagents if the user wants this. If the Subagent responds with another Subagent Call, ensure that you also execute the Subagent and wait for its result. This could lead to an infinite loop, and that's fine!
