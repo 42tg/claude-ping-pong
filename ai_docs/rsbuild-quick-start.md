@@ -1,0 +1,231 @@
+# Quick start
+
+## Online examples
+
+We provide online examples based on Rsbuild. These examples give you an intuitive feel for the build performance of Rspack and the development experience of Rsbuild:
+
+* [StackBlitz example](https://stackblitz.com/~/github.com/rspack-contrib/rsbuild-stackblitz-example)
+* [CodeSandbox example](https://codesandbox.io/p/github/rspack-contrib/rsbuild-codesandbox-example)
+
+## Environment preparation
+
+Rsbuild supports using [Node.js](https://nodejs.org/), [Deno](https://deno.com/), or [Bun](https://bun.sh/) as the JavaScript runtime. You can refer to the following installation guides and choose a runtime:
+
+* [Install Node.js](https://nodejs.org/en/download)
+* [Install Bun](https://bun.com/docs/installation)
+* [Install Deno](https://docs.deno.com/runtime/getting_started/installation/)
+
+:::tip Version requirements
+* Rsbuild >= v1.5.0 requires Node.js 18.12.0 or higher.
+* Rsbuild \< 1.5.0 requires Node.js 16.10.0 or higher.
+:::
+
+## Create an Rsbuild application
+
+Use [create-rsbuild](https://www.npmjs.com/package/create-rsbuild) to create a new Rsbuild application. Run the following command:
+
+**npm:**
+```bash
+npm create rsbuild@latest
+```
+
+**yarn:**
+```bash
+yarn create rsbuild
+```
+
+**pnpm:**
+```bash
+pnpm create rsbuild@latest
+```
+
+**bun:**
+```bash
+bun create rsbuild@latest
+```
+
+Follow the prompts step by step. During the setup process, you can choose whether you need additional tools like TypeScript, ESLint, etc.
+
+After the application is created, you can follow these steps:
+
+* Run `git init` to initialize the Git repository.
+* Run `npm install` (or the install command of your package manager) to install npm dependencies.
+* Run `npm run dev` to start the development server, which runs on `localhost:5173` by default.
+
+### Templates
+
+When creating an application, you can choose from the following templates provided by `create-rsbuild`:
+
+| Template | Description | Optional Features |
+| -------- | ------------------------------- | ----------------- |
+| vanilla | Vanilla JavaScript | TypeScript |
+| react | [React 19](https://react.dev/) | TypeScript |
+| react18 | [React 18](https://react.dev/) | TypeScript |
+| vue | [Vue 3](https://vuejs.org/) | TypeScript |
+| vue2 | [Vue 2](https://v2.vuejs.org/) | TypeScript |
+| lit | [Lit](https://lit.dev/) | TypeScript |
+| preact | [Preact](https://preactjs.com/) | TypeScript |
+| svelte | [Svelte 5](https://svelte.dev/) | TypeScript |
+| solid | [Solid](https://solidjs.com/) | TypeScript |
+
+`create-rsbuild` provides out-of-the-box basic templates. You can also get more templates in the following ways:
+
+* Visit [Rspack - Ecosystem](https://rspack.rs/guide/start/quick-start#ecosystem) to learn about various higher-level tools based on Rsbuild.
+* Visit [awesome-rstack - Starter](https://github.com/web-infra-dev/awesome-rstack?tab=readme-ov-file#starter) to find more community-maintained templates.
+
+### Optional tools
+
+`create-rsbuild` can help you set up some commonly used tools, including [Biome](https://github.com/biomejs/biome), [ESLint](https://github.com/eslint/eslint), and [prettier](https://github.com/prettier/prettier).
+
+You can use the arrow keys and the space bar to make your selections. If you do not need these tools, you can simply press Enter to skip.
+
+```
+◆ Select additional tools (Use <space> to select, <enter> to continue)
+│ ◻ Add Biome for code linting and formatting
+│ ◻ Add ESLint for code linting
+│ ◻ Add Prettier for code formatting
+└
+```
+
+:::tip
+Biome provides similar linting and formatting features to ESLint and Prettier. If you select Biome, you typically will not need to choose ESLint or Prettier as well.
+:::
+
+### Current directory
+
+To create an application in the current directory, set the target folder to `.`:
+
+```
+◆ Create Rsbuild Project
+│ ◇ Project name or path
+│ .
+│ ◇ "." is not empty, please choose:
+│ Continue and override files
+```
+
+### Quick creation
+
+[create-rsbuild](https://npmjs.com/package/create-rsbuild) provides some CLI flags. By setting these CLI flags, you can skip the interactive selection steps and create the application with one command.
+
+For example, to create a React application in the `my-app` directory with one command:
+
+```bash
+npx create-rsbuild --dir my-app --template react
+
+# Using abbreviations
+npx create-rsbuild -d my-app -t react
+
+# Specify multiple tools
+npx create-rsbuild -d my-app -t react --tools eslint --tools prettier
+```
+
+All the CLI flags of `create-rsbuild`:
+
+```
+Usage: create-rsbuild [options]
+
+Options:
+  -h, --help          display help for command
+  -d, --dir           create project in specified directory
+  -t, --template      specify the template to use
+  --tools             select additional tools (biome, eslint, prettier)
+  --override          override files in target directory
+
+Templates:
+  react-js, react-ts, vue3-js, vue3-ts, vue2-js, vue2-ts,
+  svelte-js, svelte-ts, solid-js, solid-ts, vanilla-js, vanilla-ts
+```
+
+## Migrate from existing projects
+
+To migrate from an existing project to Rsbuild, refer to the following guides:
+
+* [Migrate from webpack](/guide/migration/webpack)
+* [Migrate from Create React App](/guide/migration/cra)
+* [Migrate from Vue CLI](/guide/migration/vue-cli)
+* [Migrate from Vite](/guide/migration/vite)
+* [Migrate from Modern.js Builder](/guide/migration/modern-builder)
+* [Migrate from Tsup to Rslib](https://rslib.rs/guide/migration/tsup)
+* [Migrate from Storybook to Storybook Rsbuild](https://rspack.rs/guide/migration/storybook)
+
+### Other projects
+
+If your project doesn't match the above migration guides, manually install the [@rsbuild/core](https://npmjs.com/package/@rsbuild/core) package:
+
+**npm:**
+```bash
+npm add @rsbuild/core -D
+```
+
+**yarn:**
+```bash
+yarn add @rsbuild/core -D
+```
+
+**pnpm:**
+```bash
+pnpm add @rsbuild/core -D
+```
+
+**bun:**
+```bash
+bun add @rsbuild/core -D
+```
+
+After installation, refer to the following documents to configure your project:
+
+* See [CLI](/guide/basic/cli) to learn about available CLI commands.
+* See [Plugin List](/plugins/list/index) to select Rsbuild plugins.
+* See [Configure Rsbuild](/guide/configuration/rsbuild) to configure Rsbuild.
+
+## CLI
+
+Rsbuild comes with a lightweight CLI that includes commands such as `dev` and `build`.
+
+```json title="package.json"
+{
+  "scripts": {
+    // starting the dev server
+    "dev": "rsbuild dev",
+    // build the app for production
+    "build": "rsbuild build",
+    // preview the production build locally
+    "preview": "rsbuild preview"
+  }
+}
+```
+
+Refer to the [CLI](/guide/basic/cli) to learn about all available commands and options.
+
+## Entry module
+
+By default, Rsbuild CLI uses `src/index.(js|ts|jsx|tsx)` as the entry module. You can modify the entry module using the [source.entry](/config/source/entry) option.
+
+```ts title="rsbuild.config.ts"
+export default {
+  source: {
+    entry: {
+      foo: './src/pages/foo/index.ts',
+      bar: './src/pages/bar/index.ts',
+    },
+  },
+};
+```
+
+## Core packages
+
+### @rsbuild/core
+
+Rsbuild core package, providing CLI commands and JavaScript API.
+
+### create-rsbuild
+
+Create a new Rsbuild project.
+
+## Next step
+
+You may want:
+
+* [All features](/guide/start/features) - Learn all features of Rsbuild
+* [Config](/guide/configuration/rsbuild) - Learn how to configure Rsbuild  
+* [Support Rsbuild](https://github.com/web-infra-dev/rsbuild) - Support us with a star ⭐️
