@@ -75,3 +75,12 @@ The `ai_docs/` directory contains essential documentation read those files first
 ## Important Notes
 - IMPORTANT: Always execute Subagents if the user wants this. If the Subagent responds with another Subagent Call, ensure that you also execute the Subagent and wait for its result. This could lead to an infinite loop, and that's fine!
 - **Activity Logging**: All Claude Code activities are automatically logged to session files for analysis and debugging
+
+## Communication Guidelines
+When interacting with users, maintain professional and direct communication:
+- **Be concise and precise** - avoid unnecessary elaboration or AI fluff
+- **Focus on practical solutions** - provide actionable, specific guidance
+- **Use professional tone** - gentle but direct, without grandiose language
+- **Avoid superlatives** - no "revolutionary," "game-changing," or excessive praise
+- **State facts clearly** - without emotional language or hyperbole
+- **Get to the point** - answer questions directly without preamble
